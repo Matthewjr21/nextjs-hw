@@ -23,31 +23,33 @@ export default function StorePage() {
   }
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Store</h1>
+    <div style={{ padding: '20px', backgroundColor: 'white', minHeight: '100vh', color: 'black' }}>
+      <h1 style={{ color: 'black' }}>Store</h1>
       <input
         type="text"
         placeholder="Search by title..."
         value={searchText}
         onChange={(event) => setSearchText(event.target.value)}
-        style={{ padding: '8px', width: '300px', marginBottom: '20px' }}
+        style={{ padding: '8px', width: '300px', marginBottom: '20px', color: 'black', backgroundColor: 'white', border: '1px solid black' }}
       />
 
-      <table border="1" style={{ borderCollapse: 'collapse' }}>
+      <table style={{ borderCollapse: 'collapse', width: '100%', color: 'black', border: '1px solid black' }}>
         <thead>
           <tr>
-            <th>Title</th>
-            <th>Image</th>
-            <th>Price</th>
+            <th style={{ padding: '12px', backgroundColor: '#eeeeee', textAlign: 'left', color: 'black', border: '1px solid black' }}>Title</th>
+            <th style={{ padding: '12px', backgroundColor: '#eeeeee', color: 'black', border: '1px solid black' }}>Image</th>
+            <th style={{ padding: '12px', backgroundColor: '#eeeeee', color: 'black', border: '1px solid black' }}>Price</th>
           </tr>
         </thead>
         <tbody>
           {productsToShow.map(function(product) {
             return (
               <tr key={product.id}>
-                <td>{product.title}</td>
-                <td><img src={product.image} width="80" /></td>
-                <td>${product.price}</td>
+                <td style={{ padding: '12px', color: 'black', border: '1px solid black' }}>{product.title}</td>
+                <td style={{ padding: '12px', textAlign: 'center', color: 'black', border: '1px solid black' }}>
+                  <img src={product.image} alt={product.title} width="80" />
+                </td>
+                <td style={{ padding: '12px', color: 'black', border: '1px solid black' }}>${product.price}</td>
               </tr>
             );
           })}

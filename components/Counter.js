@@ -15,8 +15,8 @@ export default function Counter(props) {
   }
 
   return (
-    <div style={{ margin: '20px', textAlign: 'center' }}>
-      <h2>Count: {count}</h2>
+    <div style={{ margin: '20px', textAlign: 'center', color: 'black' }}>
+      <h2 style={{ color: 'black' }}>Count: {count}</h2>
       <button
         onClick={handleClick}
         style={{
